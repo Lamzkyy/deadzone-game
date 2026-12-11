@@ -8,7 +8,31 @@ extends CharacterBody3D
 @export var acceleration: float = 12.0
 
 var gravity: float = 9.8
+var max_health: float = 100.0
+var health: float = 100.0
+var armor: float = 0.0
 
+signal health_changed(value: float)
+signal armor_changed(value: float)
+
+func take_damage(amount: float) -> void:
+	var damage_left := maxf(amount, 0.0)
+	var absorbed := minf(armor, damage_left)
+
+	armor -= absorbed
+	damage_left -= absorbed
+	health = maxf(health - damage_left, 0.0)
+
+	health_changed.emit(health)
+	armor_changed.emit(armor)
+
+func heal(amount: float) -> void:
+	health = minf(health + maxf(amount, 0.0), max_health)
+	health_changed.emit(health)
+
+func add_armor(amount: float) -> void:
+	armor = clampf(armor + maxf(amount, 0.0), 0.0, 100.0)
+	armor_changed.emit(armor)
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= gravity * delta
