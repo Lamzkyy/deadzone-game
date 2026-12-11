@@ -1,9 +1,9 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/safe_zone.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/game_manager.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/gameplay_hud.gd" id="3"]
-
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4"]
 [sub_resource type="BoxMesh" id="Ground"]
 size = Vector3(60, 0.2, 60)
 
@@ -34,3 +34,6 @@ script = ExtResource("2")
 
 [node name="GameplayHUD" type="CanvasLayer" parent="."]
 script = ExtResource("3")
+
+[node name="Player" parent="." instance=ExtResource("4")]
+position = Vector3(0, 0, 0)
