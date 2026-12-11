@@ -1,6 +1,6 @@
 
 [gd_scene load_steps=5 format=3]
-
+[ext_resource type="Script" path="res://scripts/lobby_ui.gd" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/crane.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/silvi.tscn" id="2"]
 [ext_resource type="Script" path="res://scripts/lobby_camera.gd" id="3"]
@@ -27,3 +27,5 @@ position = Vector3(1.5, 0, 0)
 [node name="Camera3D" type="Camera3D" parent="."]
 script = ExtResource("3")
 current = true
+[node name="LobbyUI" type="CanvasLayer" parent="."]
+script = ExtResource("4")
