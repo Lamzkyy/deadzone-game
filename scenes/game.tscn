@@ -1,5 +1,5 @@
 
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 [ext_resource type="Script" path="res://scripts/safe_zone.gd" id="1"]
 [sub_resource type="BoxMesh" id="Ground"]
 size = Vector3(60, 0.2, 60)
