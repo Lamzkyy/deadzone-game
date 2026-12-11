@@ -1,0 +1,10 @@
+
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/character_visual.gd" id="1"]
+
+[node name="Silvi" type="CharacterBody3D"]
+script = ExtResource("1")
+character_name = "Silvi"
+body_color = Color(0.25, 0.16, 0.38)
+hair_color = Color(0.04, 0.03, 0.05)
