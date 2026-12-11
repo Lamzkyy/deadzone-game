@@ -1,0 +1,24 @@
+
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="BoxMesh" id="Ground"]
+size = Vector3(60, 0.2, 60)
+
+[sub_resource type="StandardMaterial3D" id="GroundMaterial"]
+albedo_color = Color(0.18, 0.28, 0.2, 1)
+
+[node name="Game" type="Node3D"]
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.1, 0)
+mesh = SubResource("Ground")
+material_override = SubResource("GroundMaterial")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-50, -30, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 8, 14)
+rotation_degrees = Vector3(-25, 0, 0)
+current = true
